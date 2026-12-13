@@ -517,8 +517,8 @@ async def test_the_memory_past_its_line_saturates_the_machine_and_asks_for_more(
     make_commander, monkeypatch
 ):
     commander = make_commander(CountingCommander, machine_memory_alarm_percent=40.0)
-    # The gauge is read from /proc, which this platform may not have at all: the
-    # arithmetic under test is the line, not the reading.
+    # Keep disk space above the reserve so only the memory alarm can fire.
+    monkeypatch.setattr(type(commander.freeze_handler), "storage_free_percent", property(lambda self: 50.0))
     monkeypatch.setattr(commander, "_machine_memory_used_percent", lambda: 42.0)
 
     await commander.check_resources(now=True)
