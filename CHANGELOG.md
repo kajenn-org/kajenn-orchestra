@@ -5,6 +5,13 @@ All notable changes to kajenn-orchestra are recorded here. The format follows
 [Semantic Versioning](https://semver.org/). Releases before 0.6.0 are listed
 on [GitHub Releases](https://github.com/kajenn-org/kajenn-orchestra/releases).
 
+## [0.10.0] - 2026-12-13
+
+### Changed
+
+- Align the version with Kajenn 0.10.x. The runtime and dependency requirements
+  are unchanged from 0.8.0.
+
 ## [0.8.0] - 2026-11-17
 
 ### Breaking
